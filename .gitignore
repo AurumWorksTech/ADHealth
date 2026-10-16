@@ -1,0 +1,22 @@
+# Generated reports contain private AD topology and hostnames.
+ADHealthReports/
+**/ADHealthReports/
+**/ADHealth-report.html
+**/ADHealth-findings.csv
+**/ADHealth-findings.json
+**/repadmin-*.txt
+**/dcdiag-*.txt
+**/repair-*.txt
+
+# Scratch/output and local editor files
+*.zip
+*.evtx
+*.log
+*.tmp
+*.bak
+*.old
+*.ps1xml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

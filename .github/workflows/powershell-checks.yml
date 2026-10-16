@@ -1,0 +1,18 @@
+name: PowerShell checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-windows-powershell:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Parse and run offline checks using Windows PowerShell 5.1
+        shell: powershell
+        run: .\tests\Check-Script.ps1
