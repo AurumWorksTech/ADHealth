@@ -93,25 +93,6 @@ A successful `repadmin /replsummary` does **not** establish that all DNS objects
 
 There is **no** automated DC demotion, metadata deletion, tombstone adjustment, forced forest-wide synchronization, secure-channel reset or blanket DNS cleanup. See [Repair safety](docs/REPAIR-SAFETY.md).
 
-## Publishing your own repository
-
-This source tree is ready to commit; no generated AD reports or customer inventory are included. From the extracted `ADHealth` folder:
-
-```powershell
-git init -b main
-git add .
-git commit -m "Initial public preview of ADHealth"
-```
-
-Create an **empty** repository named `ADHealth` on GitHub (without adding a README, license or `.gitignore`), then run:
-
-```powershell
-git remote add origin https://github.com/YOUR-USERNAME/ADHealth.git
-git push -u origin main
-```
-
-If you have the GitHub CLI installed and authenticated, an alternative is `gh repo create ADHealth --public --source . --remote origin --push` after the initial commit. Review all staged files using `git diff --cached --name-only` **before pushing**. Do not commit any report, real customer log, or credentials.
-
 ## Contributing and testing
 
 The whole audit remains in **one copyable script**. A CI workflow checks parsing in **Windows PowerShell 5.1** and runs offline structural/security and helper-function checks; it does **not** contact any domain. Run the checks locally with:
